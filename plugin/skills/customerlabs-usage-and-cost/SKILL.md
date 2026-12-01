@@ -33,6 +33,8 @@ For `run_query`, `sample_rows` and `list_events`, report the `uu` in the result.
 
 If the refusal starts with `bq_error: The query ran, but the data service did not report what it billed, so no rows are returned.`, report that the charge is unknown. Do not rerun the query. Give the user the job ID for CustomerLabs support if the refusal includes one.
 
+If the refusal starts with `validation_rejected: No rows were returned.`, a safety check stopped the query after it ran. Report the usage units the refusal gives. If it says the amount billed is not known, report that the charge is unknown. Do not rerun the query. Give the user the job ID for CustomerLabs support if the refusal includes one.
+
 ## The per-query cap
 
 For `run_query`, the default cap is 2 GiB per query. At the default rate, that is 1,500 usage units per query. The sampling cap for `sample_rows` is 900 MiB. On a cache miss, `list_events` caps its scan at 100 MiB.
