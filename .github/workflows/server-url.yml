@@ -1,0 +1,67 @@
+# Required check. It fails when the plugin points at any server other than the
+# CustomerLabs MCP production address.
+name: server-url
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  server-url:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: https://mcp.customerlabs.com/bigquery/mcp
+    steps:
+      # Plain git, no marketplace action. Repository and ref reach the shell
+      # only as environment variables.
+      - name: Fetch the commit
+        env:
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          git init -q src
+          git -C src fetch -q --depth 1 "https://github.com/$REPO" "$REF"
+          git -C src checkout -q FETCH_HEAD
+
+      - name: Check every MCP settings file
+        run: |
+          set -euo pipefail
+          files="$(find src -name .mcp.json -not -path 'src/.git/*' | sort)"
+          if [ -z "$files" ]; then
+            echo "FAIL: no .mcp.json file found. The plugin must have one."
+            exit 1
+          fi
+          fail=0
+          while IFS= read -r f; do
+            if jq -e --arg u "$URL" '
+                (.mcpServers | type) == "object"
+                and (.mcpServers | length) >= 1
+                and ([.mcpServers[] | .url] | all(. == $u))
+              ' "$f" >/dev/null; then
+              echo "OK: $f"
+            else
+              echo "FAIL: $f must list at least one server, and every server URL must be $URL"
+              echo "URLs found in $f:"
+              jq -r '.mcpServers | to_entries[] | "  \(.key): \(.value.url? // "(no url)")"' "$f" \
+                || echo "  (the file could not be read as MCP settings)"
+              fail=1
+            fi
+          done <<< "$files"
+
+          # A plugin manifest can also declare MCP servers. Keep them in .mcp.json only,
+          # so the check above sees every server.
+          while IFS= read -r m; do
+            [ -n "$m" ] || continue
+            if ! jq -e 'type == "object" and (has("mcpServers") | not)' "$m" >/dev/null; then
+              echo "FAIL: $m must not declare mcpServers. Declare servers in .mcp.json only."
+              fail=1
+            fi
+          done < <(find src -name plugin.json -not -path 'src/.git/*' | sort)
+
+          exit "$fail"
