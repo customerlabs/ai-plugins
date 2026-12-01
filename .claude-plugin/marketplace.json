@@ -9,7 +9,7 @@
     {
       "name": "customerlabs-mcp",
       "source": "./plugin",
-      "description": "Connect Claude to your CustomerLabs account data (read-only BigQuery)."
+      "description": "Monitor your entire data pipeline, view event tracking and delivery, and gain actionable insights into your data health."
     }
   ]
 }

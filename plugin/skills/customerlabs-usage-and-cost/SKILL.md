@@ -17,7 +17,7 @@ Use the figures the tool reports for the account. CustomerLabs can set a differe
 
 ## What a usage unit is
 
-Usage units measure the bytes BigQuery bills for a query. The default rate is 750 usage units per GiB. One GiB is 1,073,741,824 bytes. Use `uu_per_gib` from `get_usage` for the configured rate.
+Usage units measure the bytes billed for a query. The default rate is 750 usage units per GiB. One GiB is 1,073,741,824 bytes. Use `uu_per_gib` from `get_usage` for the configured rate.
 
 ## Estimating a query
 
@@ -27,11 +27,11 @@ The actual charge can differ from the estimate. Wait until the user asks to run 
 
 ## Usage units of each query
 
-For `run_query`, `sample_rows` and `list_events`, report the `uu` in the result. If BigQuery serves a cached result and bills nothing, report zero usage units. A `list_events` result with `served_from_cache` set to true also costs zero usage units. A cache miss can incur a charge.
+For `run_query`, `sample_rows` and `list_events`, report the `uu` in the result. If a cached result is served and nothing is billed, report zero usage units. A `list_events` result with `served_from_cache` set to true also costs zero usage units. A cache miss can incur a charge.
 
 `get_more_rows` reads the original job and adds zero usage units. `session_status`, `list_tables`, `describe_table` and `get_usage` are free.
 
-If the refusal starts with `bq_error: The query ran, but BigQuery did not report what it billed, so no rows are returned.`, report that the charge is unknown. Do not rerun the query. Give the user the job ID for CustomerLabs support if the refusal includes one.
+If the refusal starts with `bq_error: The query ran, but the data service did not report what it billed, so no rows are returned.`, report that the charge is unknown. Do not rerun the query. Give the user the job ID for CustomerLabs support if the refusal includes one.
 
 ## The per-query cap
 

@@ -2,7 +2,7 @@
 name: disable-unmasked-data
 description: Return your current CustomerLabs session to masked data when you finish working with personal data.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs-mcp_bigquery__session_status mcp__plugin_customerlabs-mcp_bigquery__describe_table
+allowed-tools: mcp__plugin_customerlabs-mcp_monitoring__session_status mcp__plugin_customerlabs-mcp_monitoring__describe_table
 ---
 
 # Disable unmasked data
