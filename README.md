@@ -34,7 +34,7 @@ The short form `/activate-customerlabs` also works in Claude Code and in claude.
 ### Add just the connector
 
 1. Open **Customize**, then **Connectors**. Choose **Add**, then **Add custom connector**.
-2. Name it **CustomerLabs** and enter the server address `https://mcp.customerlabs.com/bigquery/mcp`.
+2. Name it **CustomerLabs** and enter the server address `https://mcp.customerlabs.com/monitoring/mcp`.
 3. Leave the OAuth client set to **Use Claude's published identity (Recommended)**. Choose **Add**, then **Connect** and sign in.
 4. In a chat, use **+**, then **Connectors** to enable CustomerLabs. You can ask about your data. The plugin commands and skills require the plugin install above.
 
@@ -81,21 +81,11 @@ Claude has read-only access. Personal data is masked by default. An admin or sta
 
 Each query that runs is billed to your account in usage units. Claude states those units with the result. Ask Claude how much you have used today or request an estimate before running a query.
 
-## Upgrading from v0.3 to v0.4
-
-Version 0.4 renames the plugin's connector from `bigquery` to `monitoring`. Claude Code puts the connector name in every tool name, so the tool prefix changes from `mcp__plugin_customerlabs-mcp_bigquery__` to `mcp__plugin_customerlabs-mcp_monitoring__`. For example, `mcp__plugin_customerlabs-mcp_bigquery__run_query` becomes `mcp__plugin_customerlabs-mcp_monitoring__run_query`.
-
-Before you roll out v0.4:
-
-1. Administrators: add the new prefix to every permission rule (allow, ask and deny) and every hook matcher that names the old prefix. Rules and hooks that name only the old prefix stop applying after the upgrade.
-2. Claude Code users: after updating, run `/mcp`, select `plugin:customerlabs-mcp:monitoring` and choose **Authenticate** once.
-3. Claude Desktop and claude.ai users: open the CustomerLabs MCP plugin and select **Connect** next to its **monitoring** connector once.
-
 ## How changes are reviewed
 
 - Every change goes through a pull request, including changes prepared by the reviewed release process.
 - Every pull request needs two approvals.
-- Every pull request must pass the `server-url` check. It checks that every `.mcp.json` points to `https://mcp.customerlabs.com/bigquery/mcp`.
+- Every pull request must pass the `server-url` check. It checks that every `.mcp.json` points to `https://mcp.customerlabs.com/monitoring/mcp`.
 
 ## License
 

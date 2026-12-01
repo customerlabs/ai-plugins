@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      URL: https://mcp.customerlabs.com/bigquery/mcp
+      URL: https://mcp.customerlabs.com/monitoring/mcp
     steps:
       # Plain git, no marketplace action. Repository and ref reach the shell
       # only as environment variables.
