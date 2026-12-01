@@ -2,7 +2,7 @@
 name: enable-unmasked-data
 description: Turn on unmasked personal data for your current CustomerLabs session after a fresh CustomerLabs sign-in with your authenticator. Admin and standard members can use this command.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs-mcp_bigquery__session_status mcp__plugin_customerlabs-mcp_bigquery__describe_table
+allowed-tools: mcp__plugin_customerlabs-mcp_monitoring__session_status mcp__plugin_customerlabs-mcp_monitoring__describe_table
 ---
 
 # Enable unmasked data

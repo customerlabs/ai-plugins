@@ -1,8 +1,8 @@
 {
   "name": "customerlabs-mcp",
   "displayName": "CustomerLabs MCP",
-  "version": "0.3.0",
-  "description": "Connect Claude to your CustomerLabs account data (read-only BigQuery).",
+  "version": "0.4.0",
+  "description": "Monitor your entire data pipeline, view event tracking and delivery, and gain actionable insights into your data health.",
   "author": {
     "name": "CustomerLabs",
     "url": "https://www.customerlabs.com"

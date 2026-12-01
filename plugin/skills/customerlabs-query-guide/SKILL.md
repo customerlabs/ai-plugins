@@ -1,6 +1,6 @@
 ---
 name: customerlabs-query-guide
-description: Use this guide before the first call to session_status, list_tables, describe_table, estimate_cost, sample_rows, run_query, get_usage, get_more_rows or list_events, and whenever the user asks about their CustomerLabs events, sources, workflows, destinations, taxonomy, event counts, usage units or BigQuery data. It covers tool order, the seven tables, date ranges, column selection, masked and unmasked data, usage units, estimates on request and what to do after a refusal.
+description: Use this guide before the first call to session_status, list_tables, describe_table, estimate_cost, sample_rows, run_query, get_usage, get_more_rows or list_events, and whenever the user asks about their CustomerLabs events, sources, workflows, destinations, taxonomy, event counts, usage units or account data. It covers tool order, the seven tables, date ranges, column selection, masked and unmasked data, usage units, estimates on request and what to do after a refusal.
 ---
 
 ## Rules that always apply
@@ -14,7 +14,7 @@ State the usage units of every query that ran.
 - Never accept or repeat an authenticator code in chat. Show a link only if the tool returned it in this turn. Show it exactly as returned.
 - Each sign-in binds one account. Never offer to switch accounts. State the connection, account, data mode or expiry only as just read from `session_status`.
 - Answer questions about this account's data in the seven tables. Direct other questions to the CustomerLabs app. Never supply project, dataset or label values anywhere, including in SQL or tool arguments.
-- If a tool returns an error, tell the user what it says and follow the error table below. Never guess that BigQuery is down.
+- If a tool returns an error, tell the user what it says and follow the error table below. Never guess that the data service is down.
 
 ## Tool order
 
@@ -60,7 +60,7 @@ The default scan cap is 2 GiB per query for `run_query` and 900 MiB for `sample_
 
 A session starts masked. When a column has a masked twin, use the name ending in `_masked` in a masked session and the original in an unmasked session. Use only columns returned for this account and mode. After a mode change, call `session_status` and `describe_table` again.
 
-Both modes can use `message_id` where present, `source_message_id` on `summary_source`, and `cl_error_type` and `cl_error_code` on production `summary_destination_logs`. On those production logs, `error_message` and `cl_error_message` are unmasked only and have no masked twin. Naming either in masked SQL makes `run_query` and `estimate_cost` refuse before any BigQuery job. Workflow step configuration and both forms of the request payload are hidden in every mode.
+Both modes can use `message_id` where present, `source_message_id` on `summary_source`, and `cl_error_type` and `cl_error_code` on production `summary_destination_logs`. On those production logs, `error_message` and `cl_error_message` are unmasked only and have no masked twin. Naming either in masked SQL makes `run_query` and `estimate_cost` refuse before any query runs. Workflow step configuration and both forms of the request payload are hidden in every mode.
 
 Unmasking may not be available for every account yet; if `enable_unmasked_data` refuses, tell the user what it says. Only an admin or standard member can unmask. When the user asks, they complete a fresh CustomerLabs sign-in with their authenticator and approve unmasked data in the browser.
 
@@ -71,7 +71,7 @@ The user can run `/customerlabs-mcp:disable-unmasked-data` to return to masked d
 
 ## Usage units and estimates
 
-Report the `uu` of each query that ran. With `list_events`, the five-minute cache is per account and data mode. A result with `served_from_cache` set to true costs zero usage units. A cache miss can bill a scan capped at 100 MiB. `cache_hit` describes BigQuery's own cache.
+Report the `uu` of each query that ran. With `list_events`, the five-minute cache is per account and data mode. A result with `served_from_cache` set to true costs zero usage units. A cache miss can bill a scan capped at 100 MiB. `cache_hit` describes the data service's own result cache.
 
 Session status, catalogue discovery and usage reports cost zero usage units. The shared request route can make a free location probe. `estimate_cost` is a free dry run. Report `bytes_processed`, `estimated_bytes_billed`, `estimated_uu`, the limits in `cap_bytes` and `cap_uu`, and `exceeds_cap`. If an estimate is null, report it as unavailable. Never substitute zero for a missing charge.
 
@@ -86,9 +86,9 @@ Match the opening words of the message. Quote the user's own reset, wait time or
 | `validation_rejected: This query was not run. Only one read-only SELECT over this app's own views is allowed` | The query falls outside the allowed form or tables. | Rewrite it as one read-only SELECT over the available names only. Never use other datasets, INFORMATION_SCHEMA, wildcard tables or scripts. Never retry unchanged. |
 | `cost_cap_exceeded: This query would scan more than the per-query limit` | The scan was refused before billing. | Shorten the range, select fewer columns or use `aggregated_events_count` if available. Offer an estimate only if the user wants one. |
 | `quota_exceeded: Too many queries are running or were started for this app or this session right now` | The account or session has reached a query limit. | Wait the number of seconds the tool gives. Never retry in a loop. |
-| `bq_error: The query could not be completed because of a server-side or BigQuery problem` | The query failed on the server. | Never retry unchanged. If it timed out, narrow the query. If it fails again, tell the user to contact CustomerLabs support. |
+| `bq_error: The query could not be completed because of a server-side or data service problem` | The query failed on the server. | Never retry unchanged. If it timed out, narrow the query. If it fails again, tell the user to contact CustomerLabs support. |
 | `bq_error: This session ended while the query was running` | The session or its unmasked access ended during the call. | Check `session_status`. Reconnect if signed out, or describe the columns again in the current mode. |
-| `bq_error: This app's MCP data setup did not pass a server-side check` | The account's data setup failed a check. | Stop and tell the user to contact CustomerLabs support. Never report a BigQuery outage for this message. |
+| `bq_error: This app's MCP data setup did not pass a server-side check` | The account's data setup failed a check. | Stop and tell the user to contact CustomerLabs support. Never report a data service outage for this message. |
 | `not_set_up: This app is not set up for the CustomerLabs MCP yet` | This account cannot be queried yet. | Do not retry. The user can ask their CustomerLabs contact to enable the account. |
 | `not_set_up: A table this query reads is not available through the CustomerLabs MCP yet` | The table is unavailable, or event discovery lacks its required name column. | Check `available` and the columns in `describe_table`. Do not retry the same call. |
 | `no_data: This app has no data in` | This account has no source data for the named table. | Query other tables that can answer the question. |
@@ -97,7 +97,7 @@ Match the opening words of the message. Quote the user's own reset, wait time or
 | `Service temporarily unavailable. Try again shortly.` | The service cannot handle the call right now. | Wait and try once more later. |
 | `Invalid tool input.` | The tool rejected the arguments. | Check the tool's inputs and fix the arguments before calling again. |
 | `cost_cap_exceeded: The daily usage limit was reached. It resets at 00:00 UTC.` | New billed queries are refused for the rest of the UTC day. | Report the used amount, limit, wait and contact from the message. The refused query cost nothing. |
-| `bq_error: The query ran, but BigQuery did not report what it billed, so no rows are returned.` | The charge is unknown. | Do not rerun the query. Give the job ID to the user for support if the message includes it. |
+| `bq_error: The query ran, but the data service did not report what it billed, so no rows are returned.` | The charge is unknown. | Do not rerun the query. Give the job ID to the user for support if the message includes it. |
 | `This CustomerLabs account is blocked or not active` | The account cannot use the MCP. | Stop and direct the user to support. Signing in again will not help. |
 | `quota_exceeded: You reached the tool call limit for this account.` | Too many tool calls. | Wait 60 seconds before trying again. |
 | `quota_exceeded: You have too many queries running for this account.` | Too many concurrent jobs. | Wait for one to finish. |
