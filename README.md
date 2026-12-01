@@ -16,7 +16,7 @@ Run these commands in Claude Code, in order.
 ## Connect in Claude Code
 
 1. Run `/customerlabs-mcp:activate-customerlabs` to check whether you are connected.
-2. If you need to sign in, run `/mcp`, select `plugin:customerlabs-mcp:bigquery` and choose **Authenticate**.
+2. If you need to sign in, run `/mcp`, select `plugin:customerlabs-mcp:customerlabs` and choose **Authenticate**.
 3. Sign in with your CustomerLabs login and authenticator, choose one account and select **Allow access**.
 4. Return to Claude Code and run `/customerlabs-mcp:activate-customerlabs` again. Claude reports the account, data mode and when the session ends.
 
@@ -28,7 +28,7 @@ The short form `/activate-customerlabs` also works in Claude Code and in claude.
 
 1. Open **Customize**, then **Plugins**. Choose **Add**, then **Add marketplace**, then **Add from a repository**.
 2. Enter `customerlabs/ai-plugins` and choose **Sync**. Open **CustomerLabs MCP** and choose **Add**.
-3. On the plugin page, the connector is listed as **bigquery**. Choose **Connect**, keep the suggested settings and choose **Add**. Complete the CustomerLabs sign-in.
+3. On the plugin page, the connector is listed as **customerlabs**. Choose **Connect**, keep the suggested settings and choose **Add**. Complete the CustomerLabs sign-in.
 4. In chat, type `/activate-customerlabs` (or `/` and pick it from the list) to check your connection, or ask in words.
 
 ### Add just the connector

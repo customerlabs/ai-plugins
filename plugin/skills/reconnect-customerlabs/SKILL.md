@@ -2,7 +2,7 @@
 name: reconnect-customerlabs
 description: Sign in to CustomerLabs again after your session ends or expires. Sessions last up to 24 hours and do not renew on their own.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs-mcp_bigquery__session_status
+allowed-tools: mcp__plugin_customerlabs-mcp_customerlabs__session_status
 ---
 
 # Reconnect to CustomerLabs
@@ -36,8 +36,8 @@ Not now
 
 Wait for the user's choice. On **Not now**, stop. On **Re-authenticate now**, give the steps for their client.
 
-- **Claude Code**. Run `/mcp`, select `plugin:customerlabs-mcp:bigquery` and choose **Re-authenticate** or **Authenticate**, whichever is shown.
-- **Claude Desktop and claude.ai**. Open **Customize**, then **Plugins**, open **CustomerLabs MCP** and select **Connect** next to its **bigquery** connector. If CustomerLabs was added as a custom connector instead, find it under **Connectors** and select **Connect**.
+- **Claude Code**. Run `/mcp`, select `plugin:customerlabs-mcp:customerlabs` and choose **Re-authenticate** or **Authenticate**, whichever is shown.
+- **Claude Desktop and claude.ai**. Open **Customize**, then **Plugins**, open **CustomerLabs MCP** and select **Connect** next to its **customerlabs** connector. If CustomerLabs was added as a custom connector instead, find it under **Connectors** and select **Connect**.
 
 Sign in with your CustomerLabs login and authenticator. On the consent page, check the signed-in identity, choose one account and select **Allow access**. Return to the chat and say "done".
 

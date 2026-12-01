@@ -2,7 +2,7 @@
 name: activate-customerlabs
 description: Run this first after installing the plugin. Connect this chat to your CustomerLabs account and check which account you signed in to, the data mode and when the session ends.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs-mcp_bigquery__session_status
+allowed-tools: mcp__plugin_customerlabs-mcp_customerlabs__session_status
 ---
 
 # Activate CustomerLabs
@@ -30,7 +30,7 @@ Use `app_name` only as a display label. Sessions last at most 24 hours after sig
 ## If the tool is missing
 
 - **Claude Code**. Ask the user to run `/plugin`, check that the CustomerLabs plugin is enabled, then run `/reload-plugins` or restart Claude Code.
-- **Claude Desktop and claude.ai**. Ask the user to open the CustomerLabs MCP plugin and select **Connect** next to its **bigquery** connector.
+- **Claude Desktop and claude.ai**. Ask the user to open the CustomerLabs MCP plugin and select **Connect** next to its **customerlabs** connector.
 
 Once the tool is available, check the connection again.
 
@@ -38,7 +38,7 @@ Once the tool is available, check the connection again.
 
 If the client asks for authentication or the message starts with `Not signed in or session expired.`, give the steps for the user's client. The user starts sign-in. Never run `/mcp`, open a browser or start sign-in from a shell for them.
 
-- **Claude Code**. Run `/mcp`, select `plugin:customerlabs-mcp:bigquery` and choose **Authenticate**.
+- **Claude Code**. Run `/mcp`, select `plugin:customerlabs-mcp:customerlabs` and choose **Authenticate**.
 - **Claude Desktop and claude.ai**. Open the CustomerLabs plugin and select **Connect** on its **Connectors** tab.
 
 Sign in with your CustomerLabs login and authenticator. On the consent page, check the signed-in identity, choose one account and select **Allow access**. Return to the chat and say "done".
