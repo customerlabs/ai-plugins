@@ -20,18 +20,16 @@ Run these commands in Claude Code, in order.
 3. Sign in with your CustomerLabs login and authenticator, choose one account and select **Allow access**.
 4. Return to Claude Code and run `/customerlabs-mcp:activate-customerlabs` again. Claude reports the account, data mode and when the session ends.
 
-<!-- PENDING owner: Try the bare /activate-customerlabs command in Claude Code, Claude Desktop and claude.ai. -->
+The short form `/activate-customerlabs` also works in Claude Code and in claude.ai.
 
 ## Claude Desktop and claude.ai
 
-<!-- PENDING owner: Confirm both setup routes, chat and Cowork commands, and reconnection at expiry and at the 24-hour prompt in Claude Desktop and claude.ai. -->
-
 ### Install the plugin with its connector and skills
 
-1. Open **Customize**, then **Plugins**. Choose **Add**, then **Add marketplace**.
-2. Enter `customerlabs/ai-plugins` and add **CustomerLabs MCP**.
-3. Open the plugin, select its **Connectors** tab and choose **Connect**. Complete the CustomerLabs sign-in.
-4. In chat, type `/` and pick a CustomerLabs command, or ask in words. In Cowork, type `/customerlabs-mcp:activate-customerlabs` to check your connection.
+1. Open **Customize**, then **Plugins**. Choose **Add**, then **Add marketplace**, then **Add from a repository**.
+2. Enter `customerlabs/ai-plugins` and choose **Sync**. Open **CustomerLabs MCP** and choose **Add**.
+3. On the plugin page, the connector is listed as **bigquery**. Choose **Connect**, keep the suggested settings and choose **Add**. Complete the CustomerLabs sign-in.
+4. In chat, type `/activate-customerlabs` (or `/` and pick it from the list) to check your connection, or ask in words.
 
 ### Add just the connector
 
