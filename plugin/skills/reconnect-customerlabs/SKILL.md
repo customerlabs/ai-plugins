@@ -36,10 +36,8 @@ Not now
 
 Wait for the user's choice. On **Not now**, stop. On **Re-authenticate now**, give the steps for their client.
 
-<!-- PENDING owner: Confirm what each client shows on expiry and at the 24-hour prompt, including the Desktop and claude.ai connector labels. -->
-
 - **Claude Code**. Run `/mcp`, select `plugin:customerlabs-mcp:bigquery` and choose **Re-authenticate** or **Authenticate**, whichever is shown.
-- **Claude Desktop and claude.ai**. Open **Customize**, then **Connectors**. Find CustomerLabs and select **Connect**.
+- **Claude Desktop and claude.ai**. Open **Customize**, then **Plugins**, open **CustomerLabs MCP** and select **Connect** next to its **bigquery** connector. If CustomerLabs was added as a custom connector instead, find it under **Connectors** and select **Connect**.
 
 Sign in with your CustomerLabs login and authenticator. On the consent page, check the signed-in identity, choose one account and select **Allow access**. Return to the chat and say "done".
 

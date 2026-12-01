@@ -62,8 +62,7 @@ A session starts masked. When a column has a masked twin, use the name ending in
 
 Both modes can use `message_id` where present, `source_message_id` on `summary_source`, and `cl_error_type` and `cl_error_code` on production `summary_destination_logs`. On those production logs, `error_message` and `cl_error_message` are unmasked only and have no masked twin. Naming either in masked SQL makes `run_query` and `estimate_cost` refuse before any BigQuery job. Workflow step configuration and both forms of the request payload are hidden in every mode.
 
-<!-- PENDING owner: Confirm the hosted-client unmask command and returned link in Claude Desktop and claude.ai. -->
-Only an admin or standard member can unmask. When the user asks, they complete a fresh CustomerLabs sign-in with their authenticator and approve unmasked data in the browser.
+Unmasking may not be available for every account yet; if `enable_unmasked_data` refuses, tell the user what it says. Only an admin or standard member can unmask. When the user asks, they complete a fresh CustomerLabs sign-in with their authenticator and approve unmasked data in the browser.
 
 - **Claude Code** users run `/customerlabs-mcp:enable-unmasked-data` and open the link it returns.
 - **Claude Desktop and claude.ai** users run `/customerlabs-mcp:enable-unmasked-data` and open the link it returns.

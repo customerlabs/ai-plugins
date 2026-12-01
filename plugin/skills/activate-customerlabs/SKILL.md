@@ -29,10 +29,8 @@ Use `app_name` only as a display label. Sessions last at most 24 hours after sig
 
 ## If the tool is missing
 
-<!-- PENDING owner: Confirm the Desktop and claude.ai labels and whether each client accepts the bare command name. -->
-
 - **Claude Code**. Ask the user to run `/plugin`, check that the CustomerLabs plugin is enabled, then run `/reload-plugins` or restart Claude Code.
-- **Claude Desktop and claude.ai**. Ask the user to open the CustomerLabs plugin and select **Connect** on its **Connectors** tab.
+- **Claude Desktop and claude.ai**. Ask the user to open the CustomerLabs MCP plugin and select **Connect** next to its **bigquery** connector.
 
 Once the tool is available, check the connection again.
 
