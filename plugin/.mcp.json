@@ -2,7 +2,7 @@
   "mcpServers": {
     "monitoring": {
       "type": "http",
-      "url": "https://mcp.customerlabs.com/bigquery/mcp"
+      "url": "https://mcp.customerlabs.com/monitoring/mcp"
     }
   }
 }
