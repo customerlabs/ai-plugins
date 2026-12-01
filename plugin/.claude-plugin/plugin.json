@@ -1,0 +1,11 @@
+{
+  "name": "customerlabs-mcp",
+  "displayName": "CustomerLabs MCP",
+  "version": "0.2.0",
+  "description": "Connect Claude to your CustomerLabs account data (read-only BigQuery).",
+  "author": {
+    "name": "CustomerLabs",
+    "url": "https://www.customerlabs.com"
+  },
+  "license": "MIT"
+}
