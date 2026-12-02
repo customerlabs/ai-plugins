@@ -20,7 +20,7 @@ For event-level recipes on `staging_events`, start with a short period and widen
 
 ## Event counts and trends
 
-In production, use the precomputed counts in `aggregated_events_count`. Start with the `describe_table` example `Total events over the requested range` for a total or `Event totals by day` for a trend. Each row carries a count in `event_count`. The server selects rows by `aggregated_timestamp`. Before using the queries below for account-local totals, verify that `period_start` and `period_end` place each stored period inside the requested range and in the same local day or week as its timestamp. A timestamp alone cannot establish that alignment.
+When it is available, use the precomputed counts in `aggregated_events_count`. Start with the `describe_table` example `Total events over the requested range` for a total or `Event totals by day` for a trend. Each row carries a count in `event_count`. The server selects rows by `aggregated_timestamp`. Before using the queries below for account-local totals, verify that `period_start` and `period_end` place each stored period inside the requested range and in the same local day or week as its timestamp. A timestamp alone cannot establish that alignment.
 
 If alignment is unknown or a period crosses a boundary, use `cl_triggered_ts` on an event table that covers the question. If no event table covers the question, label the result as stored-period totals and leave the local day or week comparison unresolved.
 
@@ -69,7 +69,7 @@ Each count includes visitors who did that step at least once, in any order. Addi
 
 ## Campaign performance
 
-Use the current `describe_table` result to fill the campaign and traffic source placeholders. The production `staging_events` catalogue stores `utm_params` as a string and supplies no fixed campaign or traffic source key. There, fill each placeholder with a JSON_VALUE expression over `utm_params` only after confirming the two JSON paths for this account. If the fields or paths are unavailable, explain which campaign breakdown is missing. Agree on the conversion event and confirm the visitor ID before running the query.
+Use the current `describe_table` result to fill the campaign and traffic source placeholders. The `staging_events` catalogue stores `utm_params` as a string and supplies no fixed campaign or traffic source key. There, fill each placeholder with a JSON_VALUE expression over `utm_params` only after confirming the two JSON paths for this account. If the fields or paths are unavailable, explain which campaign breakdown is missing. Agree on the conversion event and confirm the visitor ID before running the query.
 
 ```sql
 SELECT {utm campaign column} AS campaign, {utm source column} AS channel,

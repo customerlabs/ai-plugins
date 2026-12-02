@@ -20,7 +20,7 @@ Reuse the session's `describe_table` result. Read the table's summary, columns a
 
 ### 1. Are events arriving?
 
-When `aggregated_events_count` is available, start with its `Event totals by day` example. Filter to the affected event and group by recorded source. This production-only table stores the number of events in `event_count`. Before comparing days, verify that `period_start` and `period_end` place each stored period wholly within the account-local day of its `aggregated_timestamp` and within the requested range.
+When `aggregated_events_count` is available, start with its `Event totals by day` example. Filter to the affected event and group by recorded source. This table stores the number of events in `event_count`. Before comparing days, verify that `period_start` and `period_end` place each stored period wholly within the account-local day of its `aggregated_timestamp` and within the requested range.
 
 ```sql
 SELECT DATE(aggregated_timestamp, '{account timezone}') AS day, event_source, SUM(event_count) AS events
@@ -104,6 +104,6 @@ Report the last observed stage, counts and statuses at each stage, the period an
 
 ## What these tables cannot show
 
-Production destination logs expose `error_message` (text) and `cl_error_message` (JSON) only in an unmasked session. Neither has a masked twin. Read them only when needed for a specific failure and visible in the current description. They may contain echoed customer data or credentials. Summarize the cause without repeating sensitive values.
+Destination logs expose `error_message` (text) and `cl_error_message` (JSON) only in an unmasked session. Neither has a masked twin. Read them only when needed for a specific failure and visible in the current description. They may contain echoed customer data or credentials. Summarize the cause without repeating sensitive values.
 
 Request payloads and step configuration are hidden in every mode. Use the CustomerLabs app for error details unavailable in this session and for source, workflow or destination settings.
