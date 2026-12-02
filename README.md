@@ -40,6 +40,17 @@ The short form `/activate-customerlabs` also works in Claude Code and in claude.
 
 Free plans allow one custom connector. On Team and Enterprise plans, an Owner adds the connector and each member connects with their own login. To edit a custom connector, remove it and add it again.
 
+### Team and Enterprise organizations
+
+An Owner sets this up once for everyone:
+
+1. Download `customerlabs-mcp-<version>.zip` from the latest release on the **Releases** page of this repository. Do not use GitHub's **Download ZIP**: that file holds the whole repository, not the plugin.
+2. Open **Organization settings**, then **Plugins & skills**. Choose **Add**, then **Upload a plugin**, and select the zip. Set its access, for example **Installed by default**.
+3. Open **Organization settings**, then **Connectors**. Choose **Add**, then **Custom**, and add the server address `https://mcp.customerlabs.com/monitoring/mcp` as a web connector, not as a desktop extension.
+4. Each member connects CustomerLabs with their own login.
+
+**Sync from GitHub** in organization settings accepts only private repositories, so it cannot add this public repository. To update, upload the zip of a newer release with **Upload new version**.
+
 Keep one connector for this address. If you install the plugin after adding a custom connector, remove the custom one. If you keep the custom connector, disconnect the plugin's connector.
 
 When a session ends in Claude Desktop or claude.ai, find CustomerLabs under **Connectors**, choose **Connect** and sign in again.
