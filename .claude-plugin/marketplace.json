@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "customerlabs-mcp",
-      "source": "./plugin",
+      "source": "./plugins/customerlabs-mcp",
       "description": "Monitor your entire data pipeline, view event tracking and delivery, and gain actionable insights into your data health."
     }
   ]
