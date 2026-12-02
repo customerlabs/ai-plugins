@@ -1,0 +1,71 @@
+# Builds the upload-ready plugin zip for Claude organizations and attaches it to the release.
+# An organization Owner uploads this zip at Organization settings > Plugins & skills > Add > Upload a plugin.
+# GitHub's "Download ZIP" of the repository is not an upload-ready plugin, so admins should use this file.
+name: release-zip
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to attach the zip to (for example v0.4.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PLUGIN: customerlabs-mcp
+      URL: https://mcp.customerlabs.com/monitoring/mcp
+    steps:
+      # Plain git, no third-party action. Repository and tag reach the shell only as environment variables.
+      - name: Fetch the tagged commit
+        env:
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "FAIL: tag must look like v1.2.3, got $TAG"; exit 1 ;; esac
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          git init -q src
+          git -C src fetch -q --depth 1 "https://github.com/$REPO" "refs/tags/$TAG"
+          git -C src checkout -q FETCH_HEAD
+
+      - name: Check the plugin
+        run: |
+          set -euo pipefail
+          dir="src/plugins/$PLUGIN"
+          m="$dir/.claude-plugin/plugin.json"
+          [ -f "$m" ] || { echo "FAIL: $m is missing"; exit 1; }
+          jq -e --arg n "$PLUGIN" '.name == $n and (.version | type == "string") and (has("mcpServers") | not)' "$m" >/dev/null \
+            || { echo "FAIL: $m must have name $PLUGIN, a version, and no mcpServers"; exit 1; }
+          version="$(jq -r .version "$m")"
+          [ "v$version" = "$TAG" ] || { echo "FAIL: tag $TAG does not match plugin version $version"; exit 1; }
+          jq -e --arg u "$URL" '(.mcpServers | length) >= 1 and ([.mcpServers[] | .url] | all(. == $u))' "$dir/.mcp.json" >/dev/null \
+            || { echo "FAIL: every server in .mcp.json must be $URL"; exit 1; }
+          # Uploads refuse dot-files other than .claude-plugin/ and .mcp.json.
+          bad="$(cd "$dir" && find . -name '.*' ! -name . ! -name .claude-plugin ! -name .mcp.json -print)"
+          [ -z "$bad" ] || { echo "FAIL: dot-files not allowed in an upload: $bad"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build the zip
+        run: |
+          set -euo pipefail
+          out="$PWD/$PLUGIN-$VERSION.zip"
+          # plugin.json sits at the top of the zip, which is what "Upload a plugin" expects.
+          (cd "src/plugins/$PLUGIN" && zip -qrX "$out" .)
+          unzip -l "$out"
+          echo "ZIP=$out" >> "$GITHUB_ENV"
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" "$ZIP" --repo "$REPO" --clobber
