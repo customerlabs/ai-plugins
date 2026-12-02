@@ -84,7 +84,6 @@ Each query that runs is billed to your account in usage units. Claude states tho
 ## How changes are reviewed
 
 - Every change goes through a pull request, including changes prepared by the reviewed release process.
-- Every pull request needs two approvals.
 - Every pull request must pass the `server-url` check. It checks that every `.mcp.json` points to `https://mcp.customerlabs.com/monitoring/mcp`.
 
 ## License

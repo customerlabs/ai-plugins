@@ -17,7 +17,7 @@ Use the figures the tool reports for the account. CustomerLabs can set a differe
 
 ## What a usage unit is
 
-Usage units measure the bytes billed for a query. The default rate is 750 usage units per GiB. One GiB is 1,073,741,824 bytes. Use `uu_per_gib` from `get_usage` for the configured rate.
+Usage units measure the bytes billed for a query. Use `uu_per_gib` from `get_usage` for the rate that applies to the account. One GiB is 1,073,741,824 bytes.
 
 ## Estimating a query
 
@@ -37,7 +37,7 @@ If the refusal starts with `validation_rejected: No rows were returned.`, a safe
 
 ## The per-query cap
 
-For `run_query`, the default cap is 2 GiB per query. At the default rate, that is 1,500 usage units per query. The sampling cap for `sample_rows` is 900 MiB. On a cache miss, `list_events` caps its scan at 100 MiB.
+For `run_query`, the default cap is 2 GiB per query. `estimate_cost` reports the cap in usage units as `cap_uu`. The sampling cap for `sample_rows` is 900 MiB. On a cache miss, `list_events` caps its scan at 100 MiB.
 If the refusal starts with `cost_cap_exceeded: This query would scan more than the per-query limit`, tell the user the query did not run and nothing was billed. Shorten the date range or select fewer columns before trying again.
 
 ## The daily ceiling

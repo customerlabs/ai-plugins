@@ -38,7 +38,7 @@ State the usage units of every query that ran.
 | Required | `staging_events`, `staging_ats_events`, `summary_events`, `summary_source`, `summary_destination_logs`, `aggregated_events_count` |
 | None required | `data_taxonomy` |
 
-All seven are available in production. In the test environment, `staging_ats_events` and `aggregated_events_count` are unavailable. An unavailable table has no columns or examples. The test environment has a queryable `data_taxonomy` but no `event_name` column there, so `list_events` refuses. See the [table reference](references/tables.md) for the measured date columns and differences between accounts.
+Check `available` in `list_tables` before using a table. An unavailable table has no columns or examples. `list_events` works only when `data_taxonomy` lists `event_name`. See the [table reference](references/tables.md) for the date column of each table.
 
 ## Date range
 
@@ -52,7 +52,7 @@ Read `timezone`, `start_date`, `end_date` and `range_applied` from the result. R
 
 Select only the columns the answer needs. Never select every column. Use `aggregated_events_count` for event totals when available. Otherwise start with the count example on an available event table and state what its rows represent.
 
-The default scan cap is 2 GiB per query for `run_query` and 900 MiB for `sample_rows`. A scan above its cap is refused without charge. Selecting fewer columns can reduce the scan. Shorter ranges can help on partitioned data, but the measured test tables scanned the same bytes over shorter ranges. A SQL LIMIT bounds the rows returned without lowering the scan cost.
+The default scan cap is 2 GiB per query for `run_query` and 900 MiB for `sample_rows`. A scan above its cap is refused without charge. Selecting fewer columns can reduce the scan. Shorter ranges can help on partitioned data, but not every table scans fewer bytes over a shorter range. A SQL LIMIT bounds the rows returned without lowering the scan cost.
 
 `run_query` returns 100 rows by default and at most 500 rows. The client limit can be lower. Read `rows_returned`, `total_rows`, `truncated`, `truncation` and `cells_truncated` before drawing conclusions. Tell the user if rows or cells were cut.
 
@@ -60,7 +60,7 @@ The default scan cap is 2 GiB per query for `run_query` and 900 MiB for `sample_
 
 A session starts masked. When a column has a masked twin, use the name ending in `_masked` in a masked session and the original in an unmasked session. Use only columns returned for this account and mode. After a mode change, call `session_status` and `describe_table` again.
 
-Both modes can use `message_id` where present, `source_message_id` on `summary_source`, and `cl_error_type` and `cl_error_code` on production `summary_destination_logs`. On those production logs, `error_message` and `cl_error_message` are unmasked only and have no masked twin. Naming either in masked SQL makes `run_query` and `estimate_cost` refuse before any query runs. In production, `event_json` on the three event views and on `summary_source`, and `source_data_out` on `summary_source`, are unmasked only too; a masked session has no twin for them, so use `user_traits_masked`, `external_ids_masked` and the plain columns instead. Workflow step configuration and both forms of the request payload are hidden in every mode.
+Both modes can use `message_id` where present, `source_message_id` on `summary_source`, and `cl_error_type` and `cl_error_code` on `summary_destination_logs`. On those logs, `error_message` and `cl_error_message` are unmasked only and have no masked twin. Naming either in masked SQL makes `run_query` and `estimate_cost` refuse before any query runs. `event_json` on the three event views and on `summary_source`, and `source_data_out` on `summary_source`, are unmasked only too; a masked session has no twin for them, so use `user_traits_masked`, `external_ids_masked` and the plain columns instead. Workflow step configuration and both forms of the request payload are hidden in every mode.
 
 Unmasking may not be available for every account yet; if `enable_unmasked_data` refuses, tell the user what it says. Only an admin or standard member can unmask. When the user asks, they complete a fresh CustomerLabs sign-in with their authenticator and approve unmasked data in the browser.
 
