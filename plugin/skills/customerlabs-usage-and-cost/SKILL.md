@@ -17,7 +17,9 @@ Use the figures the tool reports for the account. CustomerLabs can set a differe
 
 ## What a usage unit is
 
-Usage units measure the bytes billed for a query. Use `uu_per_gib` from `get_usage` for the rate that applies to the account. One GiB is 1,073,741,824 bytes.
+Usage units (UU) measure the bytes billed for a query. The default rate is 750 UU/GiB. One GiB is 1,073,741,824 bytes. Use `uu_per_gib` from `get_usage` for the rate that applies to the account.
+
+Write an amount as its number, a space and UU, and a rate with a slash, as in the default rate above.
 
 ## Estimating a query
 
@@ -37,12 +39,12 @@ If the refusal starts with `validation_rejected: No rows were returned.`, a safe
 
 ## The per-query cap
 
-For `run_query`, the default cap is 2 GiB per query. `estimate_cost` reports the cap in usage units as `cap_uu`. The sampling cap for `sample_rows` is 900 MiB. On a cache miss, `list_events` caps its scan at 100 MiB.
+For `run_query`, the default cap is 2 GiB per query. At the default rate, that is 1,500 UU per query. `estimate_cost` reports the cap as `cap_uu`. The sampling cap for `sample_rows` is 900 MiB. On a cache miss, `list_events` caps its scan at 100 MiB.
 If the refusal starts with `cost_cap_exceeded: This query would scan more than the per-query limit`, tell the user the query did not run and nothing was billed. Shorten the date range or select fewer columns before trying again.
 
 ## The daily ceiling
 
-The default ceiling is 20,000 usage units per account per UTC day. A billed query can start while finished usage is at or below the ceiling. A query can take the account over the ceiling. Jobs already running finish and count in full.
+The default ceiling is 20,000 UU per account per UTC day. A billed query can start while finished usage is at or below the ceiling. A query can take the account over the ceiling. Jobs already running finish and count in full.
 
 If the refusal starts with `cost_cap_exceeded: The daily usage limit was reached. It resets at 00:00 UTC.`, new billed queries must wait until the reset, even smaller ones. Give the used amount, limit, wait time and support contact from the refusal. The refused query incurred no charge. Estimates and usage reports remain available.
 

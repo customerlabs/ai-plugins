@@ -71,7 +71,7 @@ The user can run `/customerlabs-mcp:disable-unmasked-data` to return to masked d
 
 ## Usage units and estimates
 
-Report the `uu` of each query that ran. With `list_events`, the five-minute cache is per account and data mode. A result with `served_from_cache` set to true costs zero usage units. A cache miss can bill a scan capped at 100 MiB. `cache_hit` describes the data service's own result cache.
+Report the `uu` of each query that ran. Write usage units (UU) as the number, a space and UU. With `list_events`, the five-minute cache is per account and data mode. A result with `served_from_cache` set to true costs zero usage units. A cache miss can bill a scan capped at 100 MiB. `cache_hit` describes the data service's own result cache.
 
 Session status, catalogue discovery and usage reports cost zero usage units. The shared request route can make a free location probe. `estimate_cost` is a free dry run. Report `bytes_processed`, `estimated_bytes_billed`, `estimated_uu`, the limits in `cap_bytes` and `cap_uu`, and `exceeds_cap`. If an estimate is null, report it as unavailable. Never substitute zero for a missing charge.
 
