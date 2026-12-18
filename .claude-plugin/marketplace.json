@@ -7,9 +7,9 @@
   "description": "CustomerLabs plugins for Claude",
   "plugins": [
     {
-      "name": "customerlabs-mcp",
-      "source": "./plugins/customerlabs-mcp",
-      "description": "Monitor your entire data pipeline, view event tracking and delivery, and gain actionable insights into your data health."
+      "name": "customerlabs",
+      "source": "./plugins/customerlabs",
+      "description": "Ask questions about your CustomerLabs event, delivery-log and taxonomy data, masked by default and billed to your account."
     }
   ]
 }
