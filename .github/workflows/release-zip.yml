@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      PLUGIN: customerlabs-mcp
+      PLUGIN: customerlabs
       URL: https://mcp.customerlabs.com/monitoring/mcp
     steps:
       # Plain git, no third-party action. Repository and tag reach the shell only as environment variables.
