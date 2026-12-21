@@ -2,7 +2,6 @@
 name: enable-unmasked-data
 description: Turn on unmasked personal data for this chat only, on its account, after a fresh CustomerLabs sign-in with your authenticator. Your other chats keep their existing data mode. Admin and standard members can use this command.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs_customerlabs-mcp__session_status mcp__plugin_customerlabs_customerlabs-mcp__describe_table
 ---
 
 # Enable unmasked data
