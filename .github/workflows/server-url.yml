@@ -22,11 +22,14 @@ jobs:
       - name: Fetch the commit
         env:
           REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
           REF: ${{ github.ref }}
         run: |
           set -euo pipefail
           git init -q src
-          git -C src fetch -q --depth 1 "https://github.com/$REPO" "$REF"
+          # The repository is private: authenticate with the job token, sent as a header only.
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -C src -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "https://github.com/$REPO" "$REF"
           git -C src checkout -q FETCH_HEAD
 
       - name: Check every MCP settings file

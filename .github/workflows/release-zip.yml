@@ -20,20 +20,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      PLUGIN: customerlabs-mcp
+      PLUGIN: customerlabs
       URL: https://mcp.customerlabs.com/monitoring/mcp
     steps:
       # Plain git, no third-party action. Repository and tag reach the shell only as environment variables.
       - name: Fetch the tagged commit
         env:
           REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           set -euo pipefail
           case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "FAIL: tag must look like v1.2.3, got $TAG"; exit 1 ;; esac
           echo "TAG=$TAG" >> "$GITHUB_ENV"
           git init -q src
-          git -C src fetch -q --depth 1 "https://github.com/$REPO" "refs/tags/$TAG"
+          # The repository is private: authenticate with the job token, sent as a header only.
+          auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -C src -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "https://github.com/$REPO" "refs/tags/$TAG"
           git -C src checkout -q FETCH_HEAD
 
       - name: Check the plugin
