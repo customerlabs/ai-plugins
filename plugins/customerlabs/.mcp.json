@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "monitoring": {
+    "customerlabs-mcp": {
       "type": "http",
       "url": "https://mcp.customerlabs.com/monitoring/mcp"
     }

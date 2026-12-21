@@ -1,0 +1,20 @@
+{
+  "name": "customerlabs",
+  "interface": {
+    "displayName": "CustomerLabs"
+  },
+  "plugins": [
+    {
+      "name": "customerlabs",
+      "source": {
+        "source": "local",
+        "path": "./plugins/customerlabs"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

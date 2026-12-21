@@ -1,0 +1,28 @@
+{
+  "name": "customerlabs",
+  "version": "0.5.0",
+  "description": "Ask questions about your CustomerLabs event, delivery-log and taxonomy data, masked by default and billed to your account.",
+  "author": {
+    "name": "CustomerLabs",
+    "url": "https://www.customerlabs.com"
+  },
+  "homepage": "https://www.customerlabs.com",
+  "license": "MIT",
+  "keywords": ["customerlabs", "analytics", "events", "bigquery"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CustomerLabs",
+        "shortDescription": "Query your CustomerLabs data",
+        "developerName": "CustomerLabs",
+        "category": "Productivity",
+        "websiteURL": "https://www.customerlabs.com",
+        "defaultPrompt": [
+          "Activate this chat on my CustomerLabs account",
+          "How many events did we receive yesterday, by source?",
+          "Which destinations failed deliveries this week?"
+        ]
+      }
+    }
+  }
+}
