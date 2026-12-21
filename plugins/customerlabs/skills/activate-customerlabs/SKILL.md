@@ -2,7 +2,6 @@
 name: activate-customerlabs
 description: Run this first in each chat. Activate this chat on one of your CustomerLabs accounts, which you pick in your browser, then check the account, the data mode and when the sign-in ends. Each chat works on one account. For another account, open a new chat and run this there.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs_customerlabs-mcp__session_status
 ---
 
 # Activate CustomerLabs

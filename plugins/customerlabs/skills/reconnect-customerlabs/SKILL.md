@@ -2,7 +2,6 @@
 name: reconnect-customerlabs
 description: Sign in to CustomerLabs again after your sign-in ends or expires. Signing in does not pick an account, so each chat is activated again afterwards. Sign-ins last up to 24 hours and do not renew on their own.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs_customerlabs-mcp__session_status
 ---
 
 # Reconnect to CustomerLabs

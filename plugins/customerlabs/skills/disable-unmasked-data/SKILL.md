@@ -2,7 +2,6 @@
 name: disable-unmasked-data
 description: Return this chat to masked data when you finish working with personal data. Only this chat changes. Your other chats keep their existing data mode.
 disable-model-invocation: true
-allowed-tools: mcp__plugin_customerlabs_customerlabs-mcp__session_status mcp__plugin_customerlabs_customerlabs-mcp__describe_table
 ---
 
 # Disable unmasked data
