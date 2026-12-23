@@ -1,7 +1,7 @@
 {
   "name": "customerlabs",
   "displayName": "CustomerLabs",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Ask questions about your CustomerLabs event, delivery-log and taxonomy data, masked by default and billed to your account.",
   "author": {
     "name": "CustomerLabs",

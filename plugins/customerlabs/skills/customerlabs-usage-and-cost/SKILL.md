@@ -42,7 +42,7 @@ If the refusal starts with `validation_rejected: No rows were returned.`, a safe
 
 ## The per-query cap
 
-For `run_query`, the default cap is 2 GiB per query. At the default rate, that is 1,500 UU per query. `estimate_cost` reports the cap as `cap_uu`. The sampling cap for `sample_rows` is 900 MiB. On a cache miss, `list_events` caps its scan at 100 MiB.
+For `run_query`, the default cap is 2 GiB per query. At the default rate, that is 1,500 UU per query. `estimate_cost` reports the cap as `cap_uu`. The sampling cap for `sample_rows` is 900 MiB. On a cache miss, `list_events` caps its scan at 100 MiB, or at 2 GiB for a count with dates.
 If the refusal starts with `cost_cap_exceeded: This query would scan more than the per-query limit`, tell the user the query did not run and nothing was billed. Shorten the date range or select fewer columns before trying again.
 
 ## The daily ceiling
@@ -65,6 +65,6 @@ If the tool returns `Usage figures are not available right now. Try again shortl
 
 1. Shorten the date range first.
 2. Select only the columns the answer needs. Never select a star. A LIMIT reduces the rows returned but does not lower the bytes scanned.
-3. For event counts, use `aggregated_events_count` when `list_tables` shows it is available.
+3. For event counts, use `list_events` with `start_date` and `end_date` when it accepts them, which costs far less. Otherwise read only `event_name` and the grouping columns from `staging_events`. Leave segment activity (`staging_ats_events`, `summary_events`) out unless the user asks about segment activity or for the overall total of all events. Count a long range in shorter ranges if it exceeds the cap.
 
 If a result you already have answers the question, reuse it instead of running the same query again.

@@ -23,15 +23,15 @@ For event-level recipes on `staging_events`, start with a short period and widen
 
 ## Event counts and trends
 
-When it is available, use the precomputed counts in `aggregated_events_count`. Start with the `describe_table` example `Total events over the requested range` for a total or `Event totals by day` for a trend. Each row carries a count in `event_count`. The server selects rows by `aggregated_timestamp`. Before using the queries below for account-local totals, verify that `period_start` and `period_end` place each stored period inside the requested range and in the same local day or week as its timestamp. A timestamp alone cannot establish that alignment.
+If `list_events` accepts `start_date` and `end_date`, use it first for a total or a count by event name, source, origin or day. Pass both dates and `count_by` with one or more of `event_name`, `event_source`, `event_from` and `day`. It costs far less than a query. Read `events_counted` for the total and `events_count` in each row. Counts use the hour an event was received, so they can differ slightly from a query, and the last two hours can be missing. For anything else, such as users, orders or a filter on another column, query `staging_events` as below. If the tool accepts `include_segment_events`, always set it from the user's words: true for the overall total of all events, false for all events except ATS. Never guess it or count both ways. In a scheduled run use false and say so. If `segment_events_included` is false, say that segment activity is left out. If it is unclear which events the user wants, ask before the first call: specific events, all events except ATS, or all events including ATS.
 
-If alignment is unknown or a period crosses a boundary, use `cl_triggered_ts` on an event table that covers the question. If no event table covers the question, label the result as stored-period totals and leave the local day or week comparison unresolved.
+Otherwise count event records in `staging_events`, which holds every event except segment activity (`added_to_segment` and `removed_from_segment`). Use `summary_events` only if the user asks about segment activity or for the overall total of all events. Start with the `describe_table` example `Count rows by day` for a trend and drop the grouping for a total. Each row is one event record, dated by `cl_triggered_ts`. State which records the total covers. A long range on a busy account can exceed the per-query limit. In that case count shorter ranges one at a time and add them.
 
 For daily totals, rank event names by frequency within each day.
 
 ```sql
-SELECT DATE(aggregated_timestamp, '{account timezone}') AS day, event_name, SUM(event_count) AS events
-FROM aggregated_events_count
+SELECT DATE(cl_triggered_ts, '{account timezone}') AS day, event_name, COUNT(1) AS events
+FROM staging_events
 GROUP BY day, event_name
 ORDER BY day, events DESC, event_name
 ```
@@ -39,23 +39,21 @@ ORDER BY day, events DESC, event_name
 For weekly totals of one event, start weeks on Monday and label the first or last week as partial if the requested period cuts it short.
 
 ```sql
-SELECT DATE_TRUNC(DATE(aggregated_timestamp, '{account timezone}'), WEEK(MONDAY)) AS week, SUM(event_count) AS events
-FROM aggregated_events_count
+SELECT DATE_TRUNC(DATE(cl_triggered_ts, '{account timezone}'), WEEK(MONDAY)) AS week, COUNT(1) AS events
+FROM staging_events
 WHERE event_name = '{event name}'
 GROUP BY week
 ORDER BY week
 ```
 
-For totals by recorded source, adapt `Total events over the requested range` by grouping on `event_source`.
+For totals by recorded source, group on `event_source`.
 
 ```sql
-SELECT event_source, SUM(event_count) AS events
-FROM aggregated_events_count
+SELECT event_source, COUNT(1) AS events
+FROM staging_events
 GROUP BY event_source
 ORDER BY events DESC, event_source
 ```
-
-If `list_tables` reports the count table unavailable, use the `Count rows by day` example for `summary_events` if that table covers the question. Count its event rows using `cl_triggered_ts`, with the same day, event and source groupings as needed. State which records the total covers.
 
 ## Funnels
 

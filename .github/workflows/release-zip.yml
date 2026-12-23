@@ -20,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      PLUGIN: customerlabs
       URL: https://mcp.customerlabs.com/monitoring/mcp
     steps:
       # Plain git, no third-party action. Repository and tag reach the shell only as environment variables.
@@ -34,15 +33,27 @@ jobs:
           case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "FAIL: tag must look like v1.2.3, got $TAG"; exit 1 ;; esac
           echo "TAG=$TAG" >> "$GITHUB_ENV"
           git init -q src
-          # The repository is private: authenticate with the job token, sent as a header only.
+          # The job token is sent as a header only, so the fetch also works while the repository is private.
           auth="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
           git -C src -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 "https://github.com/$REPO" "refs/tags/$TAG"
           git -C src checkout -q FETCH_HEAD
 
+      # The plugin name and folder come from the checked-out tag's own marketplace manifest, so a manual rebuild for an
+      # older tag (v0.4.1 has plugins/customerlabs-mcp) works as well as the current layout. Only two pairs are accepted.
       - name: Check the plugin
         run: |
           set -euo pipefail
-          dir="src/plugins/$PLUGIN"
+          market="src/.claude-plugin/marketplace.json"
+          [ -f "$market" ] || { echo "FAIL: $market is missing"; exit 1; }
+          jq -e '(.plugins | type == "array") and (.plugins | length) == 1 and (.plugins[0].name | type == "string") and (.plugins[0].source | type == "string")' "$market" >/dev/null \
+            || { echo "FAIL: $market must list exactly one plugin with a name and a source"; exit 1; }
+          PLUGIN="$(jq -r '.plugins[0].name' "$market")"
+          source="$(jq -r '.plugins[0].source' "$market")"
+          case "$PLUGIN:$source" in
+            customerlabs:./plugins/customerlabs | customerlabs-mcp:./plugins/customerlabs-mcp) ;;
+            *) echo "FAIL: unsupported plugin $PLUGIN at $source (supported: customerlabs at ./plugins/customerlabs, customerlabs-mcp at ./plugins/customerlabs-mcp)"; exit 1 ;;
+          esac
+          dir="src/${source#./}"
           m="$dir/.claude-plugin/plugin.json"
           [ -f "$m" ] || { echo "FAIL: $m is missing"; exit 1; }
           jq -e --arg n "$PLUGIN" '.name == $n and (.version | type == "string") and (has("mcpServers") | not)' "$m" >/dev/null \
@@ -51,19 +62,40 @@ jobs:
           [ "v$version" = "$TAG" ] || { echo "FAIL: tag $TAG does not match plugin version $version"; exit 1; }
           jq -e --arg u "$URL" '(.mcpServers | length) >= 1 and ([.mcpServers[] | .url] | all(. == $u))' "$dir/.mcp.json" >/dev/null \
             || { echo "FAIL: every server in .mcp.json must be $URL"; exit 1; }
-          # Uploads refuse dot-files other than .claude-plugin/ and .mcp.json.
-          bad="$(cd "$dir" && find . -name '.*' ! -name . ! -name .claude-plugin ! -name .mcp.json -print)"
+          # Uploads refuse dot-files other than .claude-plugin/ and .mcp.json. The Codex overlay .codex-plugin/ is
+          # allowed in the source and left out of the Claude zip.
+          bad="$(cd "$dir" && find . -name '.*' ! -name . ! -name .claude-plugin ! -name .codex-plugin ! -name .mcp.json -print)"
           [ -z "$bad" ] || { echo "FAIL: dot-files not allowed in an upload: $bad"; exit 1; }
-          echo "VERSION=$version" >> "$GITHUB_ENV"
+          # The Codex overlay (phase 25), when present, has the same name and version and declares no server.
+          codex=0
+          c="$dir/.codex-plugin/plugin.json"
+          if [ -e "$c" ]; then
+            jq -e --slurpfile m "$m" '.name == $m[0].name and .version == $m[0].version and (has("mcpServers") | not)' "$c" >/dev/null \
+              || { echo "FAIL: $c must have the name and version of $m and no mcpServers"; exit 1; }
+            codex=1
+          fi
+          {
+            echo "CODEX=$codex"
+            echo "PLUGIN=$PLUGIN"
+            echo "PLUGIN_DIR=$dir"
+            echo "VERSION=$version"
+          } >> "$GITHUB_ENV"
 
       - name: Build the zip
         run: |
           set -euo pipefail
           out="$PWD/$PLUGIN-$VERSION.zip"
           # plugin.json sits at the top of the zip, which is what "Upload a plugin" expects.
-          (cd "src/plugins/$PLUGIN" && zip -qrX "$out" .)
+          (cd "$PLUGIN_DIR" && zip -qrX "$out" . -x '.codex-plugin/*')
           unzip -l "$out"
           echo "ZIP=$out" >> "$GITHUB_ENV"
+          # The Codex zip for OpenAI's plugin portal: the same plugin with .codex-plugin/, without .claude-plugin/.
+          if [ "${CODEX:-0}" = 1 ]; then
+            codex_out="$PWD/$PLUGIN-$VERSION-codex.zip"
+            (cd "$PLUGIN_DIR" && zip -qrX "$codex_out" . -x '.claude-plugin/*')
+            unzip -l "$codex_out"
+            echo "CODEX_ZIP=$codex_out" >> "$GITHUB_ENV"
+          fi
 
       - name: Attach it to the release
         env:
@@ -71,4 +103,4 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh release upload "$TAG" "$ZIP" --repo "$REPO" --clobber
+          gh release upload "$TAG" "$ZIP" ${CODEX_ZIP:+"$CODEX_ZIP"} --repo "$REPO" --clobber

@@ -23,17 +23,17 @@ Reuse the `describe_table` result of this chat. Read the table's summary, column
 
 ### 1. Are events arriving?
 
-When `aggregated_events_count` is available, start with its `Event totals by day` example. Filter to the affected event and group by recorded source. This table stores the number of events in `event_count`. Before comparing days, verify that `period_start` and `period_end` place each stored period wholly within the account-local day of its `aggregated_timestamp` and within the requested range.
+Adapt `Count rows by day` on `staging_events` to the affected event and group by recorded source. Each row is one event record. If the event is `added_to_segment` or `removed_from_segment`, use `staging_ats_events` here and in step 3.
 
 ```sql
-SELECT DATE(aggregated_timestamp, '{account timezone}') AS day, event_source, SUM(event_count) AS events
-FROM aggregated_events_count
+SELECT DATE(cl_triggered_ts, '{account timezone}') AS day, event_source, COUNT(1) AS events
+FROM staging_events
 WHERE event_name = '{event name}'
 GROUP BY day, event_source
 ORDER BY day, event_source
 ```
 
-If the table is unavailable or the period alignment is unknown, use `Count rows by day` on `summary_events` when its records cover the question. Filter on `event_name`, group by `event_source` and the local day of `cl_triggered_ts`, and report the number of event records. If only the aggregate is suitable, label it as stored-period totals and leave the comparison with daily arrivals unresolved.
+Report the number of event records per day and source. If the period is too long for the per-query limit, shorten it.
 
 ### 2. Check the source
 
@@ -51,11 +51,11 @@ This table can include source and workflow records. Call the result an arrival c
 
 ### 3. Check the workflow
 
-Adapt `Count rows by day` on `summary_events` to the affected workflow. The matching event records show that events were recorded for the workflow. This table has no workflow status column.
+Adapt `Count rows by day` on `staging_events` to the affected workflow. The matching event records show that events were recorded for the workflow. This table has no workflow status column.
 
 ```sql
 SELECT DATE(cl_triggered_ts, '{account timezone}') AS day, COUNT(1) AS records
-FROM summary_events
+FROM staging_events
 WHERE workflow_id = '{workflow id}' AND event_name = '{event name}'
 GROUP BY day
 ORDER BY day

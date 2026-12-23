@@ -41,7 +41,7 @@ Not now
 Wait for the user's choice. On **Not now**, stop. On **Re-authenticate now**, give the steps for their client.
 
 - **Claude Code**. Run `/mcp`, select `plugin:customerlabs:customerlabs-mcp` and choose **Re-authenticate** or **Authenticate**, whichever is shown.
-- **Claude Desktop and claude.ai**. Open **Customize**, then **Plugins**, open **CustomerLabs** and select **Connect** next to its **customerlabs-mcp** connector, or select **Connect** on the card in the chat. If CustomerLabs was added as a custom connector instead, find it under **Connectors** and select **Connect**.
+- **Claude Desktop and claude.ai**. Open **Customize**, then **Plugins**, open **CustomerLabs** and select **Connect** next to its **customerlabs-mcp** connector, or select **Connect** on the card in the chat. If CustomerLabs was added as a custom connector instead, find it under **Connectors** and select **Connect**. If CustomerLabs already shows as connected but no CustomerLabs login page ever opened, or its tools are missing in the chat, select **Disconnect**, then **Connect**, and complete the login.
 - **Codex (CLI and app)**. Run **codex mcp list** to find the CustomerLabs server, then **codex mcp login** followed by that name in a terminal. In the Codex app, select **Sign in** when Codex asks, or sign in to CustomerLabs from the plugin's settings.
 
 Sign in with your CustomerLabs login and authenticator. The sign-in does not ask for an account. Return to the chat and say "done".
@@ -49,6 +49,8 @@ Sign in with your CustomerLabs login and authenticator. The sign-in does not ask
 ## After the new sign-in
 
 Every chat that was activated before the new sign-in must be activated again, in each chat, with `/customerlabs:activate-customerlabs`. An earlier handle does not work with the new sign-in. Do not reuse it.
+
+Scheduled chats, where `schedule_customerlabs` is available, are the exception. A new sign-in in the same app takes over the user's scheduled chats, and they keep their handles, so scheduled tasks need no change. A result may say a scheduled task was last approved some days ago. That note is optional and the task keeps working.
 
 On "done", call `session_status` without a handle. If it fails, report what it says and stop. If it succeeds, it reports that this chat is not activated. Say that sign-in worked, give the new end time in the user's local time from `expires_at`, and point to `/customerlabs:activate-customerlabs` to pick the account for this chat. The user picks the account in the browser. Another account needs a new chat.
 
