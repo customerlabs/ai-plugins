@@ -11,6 +11,8 @@ The full guide is at https://www.customerlabs.com/docs/mcp/.
 
 ## Install in Claude Code
 
+If you added CustomerLabs by hand before, first run `claude mcp remove --scope user customerlabs-mcp` in a terminal. Otherwise that connector hides the one from the plugin.
+
 1. In Claude Code, run these commands in order.
 
    ```text
