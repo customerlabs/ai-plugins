@@ -13,6 +13,7 @@ Make an estimate only when the user asks for one.
 State the usage units of every query that ran.
 
 Pass `chat_handle` in every tool call of this chat. Use the handle of the most recent activation.
+While you follow this skill, if a CustomerLabs tool accepts `skill`, also pass it set to `customerlabs-delivery-troubleshooting`. If it does not, leave it out. It only tells CustomerLabs which skill was used.
 Each chat works on one account. Never offer to switch accounts in this chat.
 
 Read the customerlabs-query-guide skill first. Agree on the event name, the affected source, workflow or destination, and a period of one or a few days. Use the component's confirmed ID in the queries. Keep the same event and period across stages. Pass both inclusive calendar days as `start_date` and `end_date` tool arguments.

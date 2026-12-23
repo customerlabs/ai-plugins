@@ -11,6 +11,7 @@ Never ask the user for a password or an authenticator code in chat.
 Never accept or repeat an authenticator code. The user enters it only on the CustomerLabs sign-in page.
 
 Pass `chat_handle` in every tool call of this chat. Use the handle of the most recent activation.
+While you follow this skill, if a CustomerLabs tool accepts `skill`, also pass it set to `reconnect-customerlabs`. If it does not, leave it out. It only tells CustomerLabs which skill was used.
 Each chat works on one account. Never offer to switch accounts in this chat.
 
 Say the user has reconnected only after `session_status` succeeds. Report the account, chat code, end time and mode only from that reply. Signing in again proves who the user is and picks no account. Never carry unmasked access into a new sign-in.

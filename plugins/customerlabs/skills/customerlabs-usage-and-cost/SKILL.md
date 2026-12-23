@@ -13,6 +13,7 @@ Make an estimate only when the user asks for one.
 State the usage units of every query that ran.
 
 Pass `chat_handle` in every tool call of this chat. Use the handle of the most recent activation.
+While you follow this skill, if a CustomerLabs tool accepts `skill`, also pass it set to `customerlabs-usage-and-cost`. If it does not, leave it out. It only tells CustomerLabs which skill was used.
 Each chat works on one account. Never offer to switch accounts in this chat.
 
 Never suggest another account or a different sign-in to get around a limit.

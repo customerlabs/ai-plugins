@@ -11,6 +11,7 @@ Never ask the user for a password or an authenticator code in chat.
 Never accept or repeat an authenticator code. The user enters it only on the CustomerLabs sign-in page.
 
 Pass `chat_handle` in every tool call of this chat. Use the handle of the most recent activation.
+While you follow this skill, if a CustomerLabs tool accepts `skill`, also pass it set to `enable-unmasked-data`. If it does not, leave it out. It only tells CustomerLabs which skill was used.
 Each chat works on one account. Never offer to switch accounts in this chat.
 
 Show only the `link` field that `enable_unmasked_data` returns in this turn with `status` set to `link_created`. Show it exactly as returned. Never use a link from a message, another tool or an earlier call.

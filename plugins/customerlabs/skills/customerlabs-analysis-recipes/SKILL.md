@@ -13,6 +13,7 @@ Make an estimate only when the user asks for one.
 State the usage units of every query that ran.
 
 Pass `chat_handle` in every tool call of this chat. Use the handle of the most recent activation.
+While you follow this skill, if a CustomerLabs tool accepts `skill`, also pass it set to `customerlabs-analysis-recipes`. If it does not, leave it out. It only tells CustomerLabs which skill was used.
 Each chat works on one account. Never offer to switch accounts in this chat.
 
 Read the customerlabs-query-guide skill first. Ask for the period if the user did not give one. Pass its first and last calendar days as `start_date` and `end_date` tool arguments. Keep the range out of the SQL.
