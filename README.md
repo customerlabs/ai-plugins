@@ -24,7 +24,7 @@ The full guide is at https://www.customerlabs.com/docs/mcp/.
 
 ## Install in Claude Desktop and claude.ai
 
-1. Download `customerlabs-<version>.zip` from the latest release on the **Releases** page of this repository. Do not unzip it. Do not use the file ending in `-codex.zip` or GitHub's **Download ZIP**.
+1. Download `customerlabs-plugin-for-claude-<version>.zip` from the latest release on the **Releases** page of this repository. Do not unzip it. Do not use the **Source code** downloads or GitHub's **Download ZIP**.
 2. Open **Customize**, then **Plugins**. Choose **Add**, then **Upload plugin**, and select the zip.
 3. Open the plugin's **Connectors** tab and add **customerlabs-mcp**. If Claude asks for a sign-in method, choose **OAuth**, even if it suggests **No sign-in**.
 4. Choose **Connect**. The CustomerLabs login page must open. Sign in with your login and authenticator.

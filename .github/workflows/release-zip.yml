@@ -67,15 +67,12 @@ jobs:
           bad="$(cd "$dir" && find . -name '.*' ! -name . ! -name .claude-plugin ! -name .codex-plugin ! -name .mcp.json -print)"
           [ -z "$bad" ] || { echo "FAIL: dot-files not allowed in an upload: $bad"; exit 1; }
           # The Codex overlay (phase 25), when present, has the same name and version and declares no server.
-          codex=0
           c="$dir/.codex-plugin/plugin.json"
           if [ -e "$c" ]; then
             jq -e --slurpfile m "$m" '.name == $m[0].name and .version == $m[0].version and (has("mcpServers") | not)' "$c" >/dev/null \
               || { echo "FAIL: $c must have the name and version of $m and no mcpServers"; exit 1; }
-            codex=1
           fi
           {
-            echo "CODEX=$codex"
             echo "PLUGIN=$PLUGIN"
             echo "PLUGIN_DIR=$dir"
             echo "VERSION=$version"
@@ -84,18 +81,11 @@ jobs:
       - name: Build the zip
         run: |
           set -euo pipefail
-          out="$PWD/$PLUGIN-$VERSION.zip"
+          out="$PWD/$PLUGIN-plugin-for-claude-$VERSION.zip"
           # plugin.json sits at the top of the zip, which is what "Upload a plugin" expects.
           (cd "$PLUGIN_DIR" && zip -qrX "$out" . -x '.codex-plugin/*')
           unzip -l "$out"
           echo "ZIP=$out" >> "$GITHUB_ENV"
-          # The Codex zip for OpenAI's plugin portal: the same plugin with .codex-plugin/, without .claude-plugin/.
-          if [ "${CODEX:-0}" = 1 ]; then
-            codex_out="$PWD/$PLUGIN-$VERSION-codex.zip"
-            (cd "$PLUGIN_DIR" && zip -qrX "$codex_out" . -x '.claude-plugin/*')
-            unzip -l "$codex_out"
-            echo "CODEX_ZIP=$codex_out" >> "$GITHUB_ENV"
-          fi
 
       - name: Attach it to the release
         env:
@@ -103,4 +93,4 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh release upload "$TAG" "$ZIP" ${CODEX_ZIP:+"$CODEX_ZIP"} --repo "$REPO" --clobber
+          gh release upload "$TAG" "$ZIP" --repo "$REPO" --clobber
